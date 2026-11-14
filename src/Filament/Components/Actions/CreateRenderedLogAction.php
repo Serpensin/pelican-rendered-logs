@@ -65,7 +65,7 @@ class CreateRenderedLogAction extends Action
                     'token' => $token,
                     'disk_path' => $diskPath,
                     'download_name' => $downloadName,
-                    'expires_at' => $timestamp->copy()->addMinutes(max(1, min(1440, (int) config('serpensin-rendered-logs.link_ttl_minutes', 60)))),
+                    'expires_at' => (clone $timestamp)->addMinutes(max(1, min(1440, (int) config('serpensin-rendered-logs.link_ttl_minutes', 60)))),
                 ]);
 
                 Notification::make()

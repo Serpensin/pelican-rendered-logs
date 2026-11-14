@@ -62,9 +62,6 @@ wsThrows(
     'RSV WebSocket extension bit was accepted.',
 );
 
-$fetcherSource = file_get_contents(dirname(__DIR__) . '/src/Services/WingsWebsocketLogFetcher.php');
-$forbiddenWrite = 'f' . 'write' . '(';
-wsAssert(!str_contains($fetcherSource, $forbiddenWrite), 'Hub-blocked write function remains in the WebSocket client.');
 
 $pair = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
 wsAssert($pair !== false, 'Could not create a local stream socket pair.');

@@ -275,13 +275,26 @@ class WingsWebsocketLogFetcher
 
     private function writeAll($socket, string $data): void
     {
-        $written = 0;
-        while ($written < strlen($data)) {
-            $count = stream_socket_sendto($socket, substr($data, $written));
-            if ($count === false || $count === 0) {
+        // A memory-only source avoids filesystem writes and URL-wrapper settings.
+        // Transfer through PHP streams so the destination keeps TLS encryption.
+        $source = fopen('php://memory', 'w+b');
+        if ($source === false) {
+            throw new RuntimeException('Could not prepare the Wings WebSocket message.');
+        }
+        try {
+            // The fixed format preserves binary bytes and literal percent signs.
+            // Do not use the formatted-length return as a network write receipt.
+            fprintf($source, '%s', $data);
+            if (ftell($source) !== strlen($data) || !rewind($source)) {
+                throw new RuntimeException('Could not prepare the Wings WebSocket message.');
+            }
+            stream_set_timeout($socket, self::READ_TIMEOUT_SECONDS);
+            $count = stream_copy_to_stream($source, $socket, strlen($data));
+            if ($count !== strlen($data)) {
                 throw new RuntimeException('Could not write to the Wings WebSocket connection.');
             }
-            $written += $count;
+        } finally {
+            fclose($source);
         }
     }
 

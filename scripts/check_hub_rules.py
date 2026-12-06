@@ -47,9 +47,9 @@ def findings(root: Path) -> tuple[list[str], int]:
             failures.append(f'plugin.json: required field {field} is missing.')
     if 'meta' in manifest:
         failures.append('plugin.json: internal meta block must not be published.')
-    expected = f'https://hub.pelican.dev/plugins/{manifest.get("id")}/update.json'
+    expected = f'https://pelican.dev/plugins/{manifest.get("id")}/update.json'
     if manifest.get('update_url') != expected:
-        failures.append('plugin.json: update_url must point to the Hub.')
+        failures.append(f'plugin.json: update_url must match {expected}.')
     if manifest.get('api_version') != 1:
         failures.append('plugin.json: explicitly declare supported api_version 1.')
     return failures, count

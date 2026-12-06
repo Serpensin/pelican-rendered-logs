@@ -14,7 +14,7 @@ php-syntax:
     - php tests/TerminalHtmlDocumentTest.php
     - php tests/WingsWebsocketProtocolTest.php
     - php tests/WingsStreamWriteTest.php
-    - php -r '$plugin = json_decode(file_get_contents("plugin.json"), true, 512, JSON_THROW_ON_ERROR); json_decode(file_get_contents("update.json"), true, 512, JSON_THROW_ON_ERROR); $expected = "https://hub.pelican.dev/plugins/" . $plugin["id"] . "/update.json"; if (($plugin["update_url"] ?? null) !== $expected) { throw new RuntimeException("plugin.json update_url must use Pelican Hub"); }'
+    - php -r '$plugin = json_decode(file_get_contents("plugin.json"), true, 512, JSON_THROW_ON_ERROR); json_decode(file_get_contents("update.json"), true, 512, JSON_THROW_ON_ERROR); $expected = "https://pelican.dev/plugins/" . $plugin["id"] . "/update.json"; if (($plugin["update_url"] ?? null) !== $expected) { throw new RuntimeException("plugin.json update_url must match " . $expected); }'
 
 hub-and-tls:
   image: php:8.3-cli

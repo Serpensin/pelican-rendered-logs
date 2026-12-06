@@ -19,10 +19,14 @@
     "1.0.4": {
       "version": "1.0.4",
       "download_url": "https://gitlab.com/Serpensin/pelican-rendered-logs/-/archive/v1.0.4/pelican-rendered-logs-v1.0.4.zip"
+    },
+    "1.0.5": {
+      "version": "1.0.5",
+      "download_url": "https://gitlab.com/Serpensin/pelican-rendered-logs/-/archive/v1.0.5/pelican-rendered-logs-v1.0.5.zip"
     }
   },
   "*": {
-    "version": "1.0.4",
-    "download_url": "https://gitlab.com/Serpensin/pelican-rendered-logs/-/archive/v1.0.4/pelican-rendered-logs-v1.0.4.zip"
+    "version": "1.0.5",
+    "download_url": "https://gitlab.com/Serpensin/pelican-rendered-logs/-/archive/v1.0.5/pelican-rendered-logs-v1.0.5.zip"
   }
 }

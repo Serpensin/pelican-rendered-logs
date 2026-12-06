@@ -13,7 +13,7 @@ A published version is an immutable Git tag:
 3. Merge or push the change to the default branch.
 4. `create-release-tag` verifies the active metadata and creates the matching `vX.Y.Z` tag.
 
-`plugin.json.update_url` must point to `https://hub.pelican.dev/plugins/serpensin-rendered-logs/update.json`. The repository's `update.json` remains the source release data synchronized by the Hub. Each `download_url` must point to GitLab's source archive for the matching immutable tag:
+`plugin.json.update_url` must point to `https://pelican.dev/plugins/serpensin-rendered-logs/update.json`. The repository's `update.json` remains the source release data synchronized by the Hub. Each `download_url` must point to GitLab's source archive for the matching immutable tag:
 
 ```text
 https://gitlab.com/Serpensin/pelican-rendered-logs/-/archive/vX.Y.Z/pelican-rendered-logs-vX.Y.Z.zip
